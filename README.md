@@ -14,7 +14,7 @@ node dev/serve.mjs
 
 Open [the local app](http://127.0.0.1:4173/) in a dedicated test browser profile. The server uses synthetic catalog fixtures and loopback storage. Stop it with Ctrl+C. If port 4173 is busy, set `JOJO_DEV_PORT` before starting and use the corresponding port in the URL.
 
-Run the browser regression suite with `npm.cmd ci`, `npx.cmd playwright install chromium`, and `npm.cmd test`. See [testing](docs/testing.md) for the fixture isolation and iPad checks.
+For a typical change, follow **Request → Implement → Basic testing → Approval → Commit and Push**. Use the [short functional checklist](docs/testing.md) and keep routine changes on the current branch when convenient.
 
 ## Repository map
 

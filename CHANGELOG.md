@@ -6,7 +6,7 @@
 - Use 0.75× for mathematics exercise narration in English and Mandarin.
 - Require at least one digit for pretend membership, with bilingual feedback on empty confirmation.
 - Record existing British English chilli names and unrestricted Settings and Admin as intentional.
-- Add isolated Playwright browser regression coverage.
+- Use focused functional checks and owner approval before committing and publishing routine changes.
 
 ## Migration foundation
 
