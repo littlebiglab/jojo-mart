@@ -2,6 +2,8 @@
 
 JoJo Mart is a bilingual supermarket role-play app for young children, primarily using an iPad in landscape alongside physical supermarket toys. GitHub Pages serves the static app. Published Google Sheets CSVs supply the product and category catalog.
 
+The production baseline is V1.8.2. V1.8.3 is a local release candidate. See [release and rollback](docs/release.md).
+
 ## Run locally
 
 With Node.js available, run this from the repository root:
@@ -11,6 +13,8 @@ node dev/serve.mjs
 ```
 
 Open [the local app](http://127.0.0.1:4173/) in a dedicated test browser profile. The server uses synthetic catalog fixtures and loopback storage. Stop it with Ctrl+C. If port 4173 is busy, set `JOJO_DEV_PORT` before starting and use the corresponding port in the URL.
+
+Run the browser regression suite with `npm.cmd ci`, `npx.cmd playwright install chromium`, and `npm.cmd test`. See [testing](docs/testing.md) for the fixture isolation and iPad checks.
 
 ## Repository map
 

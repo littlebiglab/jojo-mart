@@ -12,3 +12,4 @@
 
 - Follow the [product specification](docs/product-spec.md) and [design decisions](docs/design-decisions.md). Confirm educational intent before changing a learning step or treating observed behaviour as a defect.
 - Preserve Products row sequence and apply the [image standard](docs/design-system.md#product-image-standard) to new or approved replacement assets.
+- Follow the confirmed [learning and checkout decisions](docs/design-decisions.md#phase-3-product-owner-decisions) and run the [browser regression suite](docs/testing.md) before release review.

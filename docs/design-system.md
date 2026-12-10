@@ -23,7 +23,7 @@ Prioritise iPad landscape, large touch targets, recognisable photos, consistent 
 | Category card | Padding 12 px by 8 px, gap 6 px, intrinsic rows, text wrapping and 1.25 label line height. Cover or emoji height is `clamp(76px, 14vh, 140px)`. |
 | Product card | Minimum height 166 px, padding 9 px by 5 px, 77 px image slot. |
 | Item count | Background `#e3effb`, text `#23476b`, 10 px radius, 10 px by 12 px padding, 26 px count. |
-| Payment | Buttons have a 170 px minimum height. Cash and Card icons use `clamp(62px, 10vw, 100px)`. Earth marks no bag and the simulated card animates. |
+| Payment | Buttons have a 170 px minimum height. Cash and Card icons use `clamp(62px, 10vw, 100px)`. Earth marks no bag and the simulated card animates. In the V1.8.3 candidate, learning mode removes the shortfall from the existing summary when underpaid. |
 | Settings | Language buttons have an 88 px minimum height. Admin opens from Settings in the same dialog. |
 
 ## Product image standard

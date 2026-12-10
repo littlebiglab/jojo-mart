@@ -2,11 +2,10 @@
 
 | Status | Work |
 | --- | --- |
-| Phase 2A complete | Verified Git and deployment evidence, captured the catalog, documented operations, and established fixture-mode development. |
-| Phase 2B complete | Documented educational intent, historical choices, product and visual requirements, [discrepancies](discrepancies.md), and regression checks. |
-| Phase 3 priority 1, proposed | Record a physical iPad landscape baseline with scanner, bilingual voice, category containment, checkout, printing, and home-screen launch where used. Confirm Pages settings and catalog snapshot retention. |
-| Phase 3 priority 2, owner decision | Resolve cash shortfall and speech-rate expectations. Confirm blank membership and Admin behaviour before considering changes. Review chilli display spelling if catalog changes are proposed. |
-| Phase 3 priority 3, proposed | With approval, automate fixture-only checks for catalog ordering, checkout sequencing, cash exercises, and preferences before behaviour changes. |
-| Pending prioritisation | Review resilience and maintenance in the [parking lot](parking-lot.md) after collecting regression evidence. |
+| Phase 2A complete | Verified Git and Pages deployment evidence, captured the catalog, documented operations, and established fixture-mode development. |
+| Phase 2B complete | Transferred educational intent and historical decisions, documented discrepancies and expanded the testing plan. |
+| Phase 3A complete | Established an isolated Chromium suite with a passing V1.8.2 baseline. |
+| Phase 3B candidate | Refined cash shortfall, math narration and membership. Confirmed British English names and unrestricted Admin. Pending iPad acceptance and owner release approval. |
+| Phase 3C proposed for V1.8.4 | Guard unexpectedly empty catalog refreshes. Add fetch timeouts and cache-write handling, clearer sync status and failure diagnostics, and catalog/image consistency validation. Scope and acceptance require a separate review. |
 
-Implementation and deployment require approval.
+See [release](release.md), [testing](testing.md), and the [parking lot](parking-lot.md).

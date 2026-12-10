@@ -33,3 +33,12 @@ The committed app parsers accepted the captured pair and returned 65 visible pro
 - Confirm the configured Pages source, folder, and any custom domain.
 - Confirm the exact production iPad launch URL, iPadOS and launch mode, scanner model and suffix, and preferred settings. Record settings without clearing browser data.
 - Confirm Sheet ownership, authorized editors, who can restore versions, and where the team should keep durable catalog captures.
+
+## V1.8.3 candidate release and rollback
+
+The local `v1.8.2` tag points to the original Pages baseline `bb62626`. V1.8.3 is an unreleased local candidate. Production catalog captures stay outside the repository. The release introduces no intended catalog or asset changes.
+
+1. Run the Chromium suite, then complete the [iPad acceptance checks](testing.md#physical-ipad-acceptance-for-v183). Record the candidate SHA and the tested device and browser.
+2. Review the tracked tree for public exposure. The confirmed repository layout serves the root app. Until the configured Pages source is confirmed, assume Markdown, synthetic CSVs, developer scripts, test source and npm metadata could be accessible or rendered by Pages if included in a published tree. Keep credentials, production snapshots and machine-specific data outside that tree. Decide on any publishing exclusions before approval.
+3. Obtain explicit owner release approval before any push or deployment. Verify the deployed SHA, smoke-test the live app with test-only actions, and verify the published catalog remains compatible.
+4. If the code causes a regression, obtain approval and revert the V1.8.3 implementation on the publishing branch, or restore the approved V1.8.2 app content from `v1.8.2` in a regular rollback commit. Verify the resulting Pages revision and compare the published app. Verify the CSVs independently. Preserve browser storage and restore any catalog revision only if the catalog changed and the owner approves.

@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## V1.8.3 (unreleased)
+
+- Hide numeric cash shortfalls in learning mode and keep ordinary cash feedback.
+- Use 0.75× for mathematics exercise narration in English and Mandarin.
+- Require at least one digit for pretend membership, with bilingual feedback on empty confirmation.
+- Record existing British English chilli names and unrestricted Settings and Admin as intentional.
+- Add isolated Playwright browser regression coverage.
+
+## Migration foundation
+
 
 - Established the Phase 2A production baseline and documented release, catalog, storage, and regression procedures.
 - Added preliminary product and design references for the takeover.

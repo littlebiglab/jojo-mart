@@ -162,20 +162,29 @@ test('optional equation preferences and learning ranges', async ({ page }) => {
 });
 
 for (const mandarin of [false, true]) {
-  test(`cash learning shortfall and narration baseline (${mandarin ? 'Mandarin' : 'English'})`, async ({ page }, info) => {
+  test(`cash learning hides shortfall and slows all exercise narration (${mandarin ? 'Mandarin' : 'English'})`, async ({ page }, info) => {
     if (mandarin) {
       await page.locator('#adminOpen').click();
       await page.locator('#langZh').click();
       await page.locator('#adminClose').click();
     }
     const lang = mandarin ? 'zh-CN' : 'en-SG';
-    await cash(page);
-    expect(await sayLast(page)).toMatchObject({ rate: 1, lang, text: mandarin ? /凑出5/ : /make 5 dollars/ });
+    await settings(page);
+    await page.locator('#cartVoice').check();
+    await page.locator('#changePractice').check();
+    await page.locator('#adminClose').click();
+    await scan(page, apple);
+    expect(await sayLast(page)).toMatchObject({ rate: 0.75, lang, text: mandarin ? /0加1等于1/ : /0 plus 1 equals 1/ });
+    await cash(page, 4);
+    expect(await sayLast(page)).toMatchObject({ rate: 0.75, lang, text: mandarin ? /凑出5/ : /make 5 dollars/ });
     await note(page, 2).click();
-    expect(await sayLast(page)).toMatchObject({ rate: 1, lang, text: mandarin ? /2新币/ : /2 dollars/ });
+    expect(await sayLast(page)).toMatchObject({ rate: 0.75, lang, text: mandarin ? /2新币/ : /2 dollars/ });
     await expect(page.locator('#due')).toHaveText('$5.00');
     await expect(page.locator('#cashSum')).toHaveText('$2.00');
-    await expect(page.locator('#cashBalance')).toHaveText('$3.00');
+    await expect(page.getByText(/\$3\.00/)).toBeHidden();
+    await expect(page.locator('#cashBalance')).toBeEmpty();
+    expect((await sayLast(page)).text).not.toMatch(/\b3\b|三/);
+    if (!mandarin) await page.screenshot({ path: info.outputPath('cash-learning.png') });
     await expect(page.locator('#cashConfirm')).toBeDisabled();
     await expect(page.locator('#cashDots .dot')).toHaveCount(5);
     await expect(page.locator('#cashDots')).toHaveText('');
@@ -191,6 +200,12 @@ for (const mandarin of [false, true]) {
     await expect(page.locator('#receipt')).toContainText('Change 找零: $0.00');
     await page.locator('#next').click();
     await expect(page.locator('#count')).toHaveText('0');
+    await cash(page);
+    await note(page, 2).click();
+    await note(page, 5).click();
+    expect(await sayLast(page)).toMatchObject({ rate: 0.75, lang });
+    await page.locator('#changeAdd').click();
+    expect(await sayLast(page)).toMatchObject({ rate: 0.75, lang, text: mandarin ? /已退回1/ : /1 dollars back/ });
   });
 }
 
@@ -203,7 +218,7 @@ test('change practice and ordinary cash balance', async ({ page }) => {
   await note(page, 5).click();
   await expect(page.locator('#changeDots .dot')).toHaveCount(2);
   await page.locator('#changeAdd').click();
-  expect(await sayLast(page)).toMatchObject({ rate: 1, text: '1 dollars back' });
+  expect(await sayLast(page)).toMatchObject({ rate: 0.75, text: '1 dollars back' });
   await page.locator('#changeUndo').click();
   await page.locator('#changeAdd').click();
   await page.locator('#changeAdd').click();
@@ -223,7 +238,7 @@ test('change practice and ordinary cash balance', async ({ page }) => {
   await expect(page.locator('#receipt')).toContainText('Change 找零: $2.50');
 });
 
-test('membership keypad, leading zero, blank baseline, navigation, bag, payment switch and receipt', async ({ page }) => {
+test('membership keypad, leading zero, empty validation, navigation, bag, payment switch and receipt', async ({ page }, info) => {
   await scan(page, apple);
   await page.locator('#pay').click();
   await page.locator('#memberYes').click();
@@ -232,7 +247,16 @@ test('membership keypad, leading zero, blank baseline, navigation, bag, payment 
   expect(await sayLast(page)).toMatchObject({ text: '0', rate: 1, lang: 'en-SG' });
   await page.keyboard.press('2');
   await expect(page.locator('#memberNumber')).toHaveText('02');
-  await keypad.getByRole('button', { name: /Clear/ }).click();
+  await page.keyboard.press('Backspace');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#memberHint')).toContainText('Enter at least one digit');
+  await expect(page.locator('#memberSuccess')).toBeHidden();
+  await page.screenshot({ path: info.outputPath('membership-validation.png') });
+  await page.keyboard.press('0');
+  await page.keyboard.press('2');
+  await expect(page.locator('#memberHint')).toBeHidden();
+  await expect(page.locator('#memberNumber')).toHaveText('02');
   await page.locator('#memberEnter').click();
   await expect(page.locator('#memberSuccess')).toBeVisible();
   await expect(page.locator('#noBag')).toContainText('🌍');
@@ -276,4 +300,34 @@ test('landscape panel containment, count contrast, and payment icons', async ({ 
     await expect(icon).toBeVisible();
     expect(parseFloat(await icon.evaluate(el => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(62);
   }
+});
+
+test('single digit is sufficient and invalid input keeps membership entry open', async ({ page }) => {
+  await scan(page, apple);
+  await page.locator('#pay').click();
+  await page.locator('#memberYes').click();
+  await page.keyboard.press('a');
+  await page.locator('#memberEnter').click();
+  await expect(page.locator('#memberEntry')).toBeVisible();
+  await expect(page.locator('#memberHint')).toBeVisible();
+  await expect(page.locator('#memberNumber')).toHaveText('—');
+  await page.locator('#memberKeys').getByRole('button', { name: '0', exact: true }).click();
+  await page.locator('#memberEnter').click();
+  await expect(page.locator('#memberSuccess')).toBeVisible();
+  await expect(page.locator('#memberNumber')).toHaveText('—');
+});
+
+test('catalog names keep British English spelling through rendering', async ({ page }) => {
+  await page.route('**/fixtures/products.csv', route => route.fulfill({
+    contentType: 'text/csv; charset=utf-8',
+    body: [
+      'Barcode,English Name,Chinese Name,Category,Price (SGD),Emoji,Active',
+      '0091,Red Chilli,测试红辣椒,fruit,1,🌶️,TRUE',
+      '0092,Green Chilli,测试青辣椒,fruit,1,🌶️,TRUE',
+    ].join('\n'),
+  }));
+  await page.reload();
+  await expect(page.locator('#sheetStatus')).toContainText('2 products');
+  await page.locator('.category-card').click();
+  await expect(page.locator('.tile > span:not(.fallback):not(.zh)')).toHaveText(['Red Chilli', 'Green Chilli']);
 });
