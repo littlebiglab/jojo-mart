@@ -38,3 +38,9 @@ For release evidence, record the commit, catalog or fixture version, test enviro
 - In cash practice, check the first amount is spoken independently, successive additions form a slowed equation, and dots are unnumbered. Test exact pay and optional change. Record visible shortfall and spoken feedback separately using the [discrepancy report](discrepancies.md).
 - Check the membership question, both answer prompts, spoken keypad and keyboard digits, confirmation, clearing, and no phone number on the receipt. Record observed blank confirmation. Check bag guidance and environmental thanks, scan feedback, voice preview, and startup without a standalone sound effect.
 - Check receipt printing, Next customer reset, and requests for both test feeds. For approved new images, verify the [image standard](design-system.md#product-image-standard), including true alpha transparency and exact filenames.
+
+## Automated V1.8.2 baseline
+
+Run `npm.cmd ci`, `npx.cmd playwright install chromium`, then `npm.cmd test` on Windows. Playwright starts the fixture server on loopback with a fresh browser context per test. The suite denies external requests, WebSockets and popups, uses synthetic CSVs and stubs speech synthesis.
+
+On 11 December 2026, all nine tests passed in Chromium against the unchanged V1.8.2 application at `bb62626`. The baseline explicitly reproduced the visible learning shortfall, normal-speed first cash amount and change feedback, and accepting blank membership. No unrelated failures were observed. The 1180 × 820 touch viewport checks geometry and styles. Safari on a physical iPad, spoken playback, hardware scan input and printing still require device checks.
