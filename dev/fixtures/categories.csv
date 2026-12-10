@@ -1,0 +1,3 @@
+Category ID,English Name,Chinese Name,Emoji,Image,Sort Order,Active
+fruit,Test Fruit,测试水果,🍎,categories/fruits.png,1,TRUE
+bakery,Test Bakery,测试烘焙,🍞,categories/bakery.png,2,FALSE

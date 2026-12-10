@@ -1,0 +1,7 @@
+Barcode,English Name,Chinese Name,Category,Price (SGD),Emoji,Active,Image
+0001,Test Apple,测试苹果,fruit,1.00,🍎,TRUE,photos/Apple.png
+0002,Test Grapes,测试葡萄,fruit,2.35,🍇,TRUE,photos/Grapes.png
+0003,Test Watermelon,测试西瓜,fruit,12.00,🍉,TRUE,photos/Watermelon.png
+0004,Test Banana,测试香蕉,fruit,2.00,🍌,FALSE,photos/Banana.png
+0005,Test Bread,测试面包,bakery,3.00,🍞,TRUE,photos/Bread.png
+0006,Test Pear,测试梨,fruit,2.00,🍐,TRUE,
