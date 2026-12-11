@@ -35,3 +35,7 @@ Exclude white backgrounds and outlines, background shadows, text, logos, brandin
 ## V1.9.0 checkout options
 
 Membership, bag, and payment choices share a light-green background (`#E3EEE7`) and dark text (`#183D30`). The inline SVGs share a 96 × 96 viewBox and rounded strokes. Icon outlines use `#176447`, the negative cross uses `#A94442`, and soft fills use `#C8DFCF` and `#A2C5B0`. The membership confirmation uses a circular check, and the blank number field retains its line height.
+
+## V1.10.0 parental PIN
+
+The PIN panel uses the existing rounded keypad, a green inline lock illustration, four masked indicators, and a fixed message area so feedback does not move the keypad or submit button. PIN entry has no narration. Standard Settings retains the existing language controls and Test Voice.

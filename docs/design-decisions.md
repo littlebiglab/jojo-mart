@@ -26,6 +26,6 @@ The decisions below were confirmed in the owner's Phase 2B transfer. Reasons are
 | PD-002 | Use 0.75× for all exercise narration in English and Mandarin, with normal pacing for ordinary interaction. | Shared math rate covers cart equations, learning totals, first and subsequent cash amounts and change practice. Browser mocks capture requested rates, not audio playback. |
 | PD-003 | Retain Red Chilli and Green Chilli. Preserve identifiers and asset paths. | The dated production capture confirms both spellings. No catalog or asset edit. |
 | PD-004 | Require at least one pretend membership digit, accept leading zeros and give feedback on empty input. | Chromium verifies empty, deleted, invalid, single-digit and multi-digit cases, spoken digits and receipt status. |
-| PD-005 | Keep Settings and Admin unrestricted. | Chromium opens Admin directly from Settings and checks preference persistence. |
+| PD-005 | V1.8.3 kept Settings and Admin unrestricted. V1.10.0 supersedes this for Admin only, with a local parental PIN. | Standard Settings and voice controls remain accessible. See [Parental PIN and recovery](product-spec.md#parental-pin-and-recovery). |
 
 Physical iPad verification is pending. See [testing](testing.md).

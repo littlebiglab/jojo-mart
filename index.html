@@ -20,18 +20,40 @@
 #memberPage .methods button{min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.member-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:420px;margin:12px auto}.member-keypad button{font-size:30px;min-height:58px;padding:8px;line-height:1.15}.member-keypad .key-action{font-size:18px}.member-number{max-width:420px;margin:12px auto;padding:12px;background:#f1f7f2;border:2px solid #b9cbbf;border-radius:12px;font-size:clamp(24px,5vw,38px);font-weight:750;min-height:62px;letter-spacing:4px;overflow-wrap:anywhere}.member-enter{max-width:420px;margin:4px auto 0;display:block}.member-confirm{padding:48px 10px}.member-confirm .success{font-size:34px}.member-confirm .bagicon{font-size:68px}@media(max-width:700px){#memberPage .methods button{font-size:20px;padding:15px 8px}.member-keypad button{min-height:50px}}
 /* V1.7.1: item quantity and child-friendly settings */
 .item-count{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:2px solid #e1ebe4;padding:9px 0 5px;flex-shrink:0}.item-count strong{font-size:26px;color:#176447;font-variant-numeric:tabular-nums}.item-count+.total{border-top:0;padding-top:5px;flex-shrink:0}.language-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.language-options button{min-height:88px;font-size:25px;border:2px solid transparent}.language-options button[aria-pressed="true"]{background:#176447;color:white;border-color:#176447}.language-options button[aria-pressed="true"] .zh{color:#e0eee5}.language-options button[aria-pressed="true"]::after{content:" ✓";font-size:18px}.voice-test{width:100%;margin-bottom:10px}.admin-more{width:100%;text-align:left;margin-top:8px}#admin hr{border:0;border-top:1px solid #dce8df;margin:16px 0}#admin:has(#adminSettings[hidden]){max-width:540px}
-/* V1.9.0 */
+/* V1.10.0 */
 #tiles.category-menu{grid-auto-rows:max-content;align-content:start;align-items:stretch}.category-card{height:auto;min-height:0;padding:12px 8px;gap:6px;overflow-wrap:anywhere}.category-card>*{flex-shrink:0;max-width:100%}.category-card .category-photo,.category-card .category-icon{height:clamp(76px,14vh,140px);width:100%;flex:none;object-fit:contain}.category-card .category-icon{display:grid;place-items:center}.category-card .category-en,.category-card .zh{line-height:1.25;margin:0}.item-count{background:#e3effb;color:#23476b;border:0;border-radius:10px;padding:10px 12px;margin:6px 0}.item-count strong{color:#23476b}#methods button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:170px}
 #memberQuestion .methods button,#bagPage .methods button,#methods button{background:#e3eee7;color:#183d30}
 .checkout-icon{display:block;flex:none;width:clamp(62px,10vw,100px);height:clamp(62px,10vw,100px);color:#176447}
 .checkout-icon-negative{color:#a94442}
 .member-confirm .checkout-icon{width:76px;height:76px;margin:0 auto 12px}
 .member-number:empty::before{content:"\00a0"}
+.pin-panel{max-width:420px;margin:auto;text-align:center}
+.pin-icon{display:block;width:56px;height:56px;margin:0 auto 8px}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin:14px 0}
+.pin-dots span{width:22px;height:22px;border:2px solid #176447;border-radius:50%}
+.pin-dots .filled{background:#176447}
+.pin-panel .member-keypad{margin:8px auto 12px}
+.pin-message{min-height:2.6em;margin:6px 0;color:#a94442;font-weight:600}
+.pin-message.success-message{color:#176447}
 </style></head><body><header><img src="icon.png" alt=""><div><h1>JoJo Mart <span style="font-size:17px">玖号小铺</span></h1><small>今天想买点什么？</small></div><div class="header-actions"><button id="adminOpen">⚙ Settings 设置</button><small id="sheetStatus" role="status"></small></div></header>
 <main id="shop"><section><div class="row" id="productNav"><button id="categoryBack" type="button" hidden>← Categories 类别</button><h2 class="grow" id="productTitle">Choose a category 选择类别</h2><input class="grow" id="search" placeholder="Search this category 类内搜索" aria-label="Search this category 类内搜索" hidden></div><div id="tiles" class="tiles"></div><form id="scanForm" class="row scan"><input id="scan" autocomplete="off" inputmode="none" placeholder="Barcode 条码"><button>Scan 扫码</button></form><div id="notice" class="notice" role="status"></div></section><section><h2>Shopping Cart 购物车</h2><div id="last" class="last">Ready to shop! 准备购物！</div><div id="cart" class="cart"></div><div id="mathCart" hidden></div><div class="item-count"><b>Total no. of items 商品总件数</b><strong id="count" aria-live="polite">0</strong></div><div class="total"><b>Total 总金额</b><strong id="total">$0.00</strong></div><button class="primary paybig" id="pay">Pay 付款 →</button><button id="reset" style="margin-top:8px">Clear cart 清空购物车</button></section></main>
 <div id="memberPage" class="page panel center" hidden><button id="memberBack" class="noPrint">← Back 返回购物</button><div id="memberQuestion"><h2 style="margin-top:18px">Are you a member?<br><span class="zh">您是会员吗？</span></h2><div class="methods" style="margin:24px 0"><button id="memberYes"><svg class="checkout-icon" viewBox="0 0 96 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m24 48 15 15 34-34"/></svg><span>Yes, I am</span><span class="zh">是，我是会员</span></button><button id="memberNo"><svg class="checkout-icon checkout-icon-negative" viewBox="0 0 96 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m28 28 40 40m0-40L28 68"/></svg><span>No, I'm not</span><span class="zh">不是会员</span></button></div></div><div id="memberEntry" hidden><h2 style="margin-top:12px">Enter member's phone number<br><span class="zh">请输入会员手机号码</span></h2><div id="memberNumber" class="member-number" role="status" aria-label="Member phone number 会员手机号码"></div><div class="member-keypad" id="memberKeys"></div><button id="memberEnter" class="primary paybig member-enter">Enter 确认 ✓</button><p id="memberHint" class="notice" role="status" hidden></p><p class="muted" style="margin-top:10px">Play only · Use a pretend number 仅供游戏，请使用模拟号码</p></div><div id="memberSuccess" class="member-confirm" role="status" hidden><svg class="checkout-icon" viewBox="0 0 96 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="37" fill="#e3eee7"/><path d="m31 48 11 11 23-24"/></svg><h2 class="success">Membership added!</h2><h3>会员已添加！</h3></div></div>
 <div id="bagPage" class="page panel center" hidden><button id="bagBack" class="noPrint">← Back 返回会员</button><h2 style="margin-top:18px">Do you need a plastic bag?<br><span class="zh">需要塑料袋吗？</span></h2><div class="methods" style="margin:24px 0"><button id="noBag"><svg class="checkout-icon" viewBox="0 0 96 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="37" fill="#c8dfcf"/><path fill="currentColor" stroke="none" d="M20 26l9-7 12-4 7 6-5 7 3 6-7 6-8-1-8 8-8-5 2-9zm15 23 10-4 10 7 1 8-7 7-4 12-6-6 1-11-6-6zm23-32 10 4 9 8 6 12-7 7-10-4-2-6-7 2-4-7 7-5zm10 42 8-4 5 8-5 8-12-1-3-5z"/></svg><span>I don't need</span><span class="zh">我不需要</span><span class="bagfee">$0.00</span></button><button id="yesBag"><svg class="checkout-icon" viewBox="0 0 96 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 36h52l5 37a7 7 0 0 1-7 8H24a7 7 0 0 1-7-8z" fill="#c8dfcf"/><path d="M36 42V28a12 12 0 0 1 24 0v14M37 59l8 8 14-15"/></svg><span>I need one</span><span class="zh">我需要一个</span><span class="bagfee">+ $1.00</span></button></div></div><div id="payment" class="page panel center" hidden><button id="back" class="noPrint">← Back to bag selection 返回选袋</button><h2>Payment 付款</h2><div class="amount" id="due"></div><p id="bagDetails" class="bagdetails" hidden></p><div id="methods" class="methods"><button id="cash"><svg class="checkout-icon" viewBox="0 0 96 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="23" width="61" height="38" rx="6" fill="#a2c5b0"/><rect x="12" y="35" width="65" height="40" rx="6" fill="#c8dfcf"/><path d="M52 47H40a4 4 0 0 0 0 8h8a4 4 0 0 1 0 8H36m8-21v26M22 55h3m39 0h3"/></svg><span>Cash 现金</span></button><button id="card"><svg class="checkout-icon" viewBox="0 0 96 96" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="24" width="76" height="49" rx="8" fill="#c8dfcf"/><rect x="21" y="39" width="19" height="15" rx="3" fill="#a2c5b0"/><path d="M22 46.5h17m20-3a8 8 0 0 1 0 10m6-14a14 14 0 0 1 0 18m6-22a20 20 0 0 1 0 26"/></svg><span>Card 银行卡</span></button></div><div id="cardPanel" hidden><h3>Please tap your card 请感应银行卡</h3><button class="tapcard" id="tap"><span class="cardshape">JoJo Mart<br>▧　)))</span>Tap here to pay<br>点击这里完成付款</button><small>Simulated payment 模拟付款</small></div><div id="cashPanel" hidden><h3>Let's count the money! 一起来数钱！</h3><div class="cashstat"><div><small>Received 已收金额</small><strong id="cashSum">$0.00</strong></div><div id="cashBalanceSummary"><small id="balanceLabel">Still need 还需要</small><strong id="cashBalance"></strong></div></div><div id="cashLearning" class="mathbox"><div class="mathformula" id="cashFormula"></div><div id="cashDots" class="dots"></div><p id="cashHint" class="cashhint" role="status"></p></div><p>Tap money received 点击收到的钱</p><div id="cashButtons" class="cashbuttons"></div><div class="actions"><button id="cashUndo">↶ Undo 撤回</button><button id="cashClear">Clear 清除</button></div><div id="changeGame" class="mathbox" hidden><h3>Give change 找零</h3><div id="changeFormula" class="mathformula"></div><div id="changeDots" class="dots"></div><div class="actions"><button id="changeAdd">+ $1 Give back 退回一元</button><button id="changeUndo">↶ Undo 撤回</button></div><p id="changeHint"></p></div><div id="cashManual" hidden><label for="received">Enter received amount 输入实收金额</label><input id="received" type="number" min="0" step="0.01" placeholder="Amount 金额"></div><p id="change" role="status"></p><button class="primary paybig" id="cashConfirm">Complete payment 完成付款</button></div><div id="finished" hidden><h2 class="success">✓ Payment successful! 付款成功！</h2><div id="receipt" class="receipt"></div><div class="actions noPrint"><button onclick="window.print()">Print receipt 打印小票</button><button class="primary" id="next">Next customer 下一位顾客</button></div></div><p class="muted noPrint" style="margin-top:15px">Play only · No real payment / 仅供游戏，无真实交易</p></div>
-<dialog id="admin"><div class="row"><h2 class="grow" id="settingsTitle">Settings 设置</h2><button id="adminClose">Close 关闭</button></div><div id="settingsHome"><h3>Voice Language 语音语言</h3><select id="voiceLanguage" hidden aria-label="Voice Language 语音语言"><option value="en">English</option><option value="zh">Chinese</option></select><div class="language-options" role="group" aria-label="Voice Language 语音语言"><button type="button" id="langEn" aria-pressed="false">English<span class="zh">英文</span></button><button type="button" id="langZh" aria-pressed="false">华文<span class="zh">Chinese</span></button></div><button id="voicePreview" type="button" class="voice-test">🔊 Test Voice 试听语音</button><hr><button id="adminMore" type="button" class="admin-more">⚙ Admin 管理设置 →</button></div><div id="adminSettings" hidden><button id="adminBack" type="button" style="margin-bottom:16px">← Settings 返回设置</button><p>Product &amp; Category Master 商品与类别资料</p><div class="actions"><button class="primary" id="sheetOpen">Open Google Sheets 打开资料表</button><button id="sync">Sync products &amp; categories 同步商品与类别</button></div><p id="syncStatus" role="status"></p><p class="muted">Manage categories in the Categories tab. Match Category ID in Products. 请在类别表管理类别，商品表填写对应类别 ID。</p><button id="categorySheetOpen">Open Categories 打开类别表</button><button id="export">Export local backup 导出本地备份</button><hr><h3>Product Image Display 商品图片显示</h3><label for="imageMode">Display mode 显示模式</label><select id="imageMode"><option value="auto">Photo Preferred 优先显示真实图片</option><option value="emoji">Emoji Only 仅显示 Emoji</option></select><p class="muted">Maintain optional Image paths in Google Sheets. No photo? Show Emoji. 在商品表中填写图片路径，没有图片时显示 Emoji。</p><hr><h3>Math Learning 数学学习</h3><label class="settingcheck"><input type="checkbox" id="cartMath"> Show addition in cart 加购时显示加法</label><label class="settingcheck"><input type="checkbox" id="cartVoice"> Speak addition in cart 加购时播报加法</label><label class="settingcheck"><input type="checkbox" id="cashVisual"> Visual dots 现金数量图示</label><label for="mathRange">Learning range 学习范围</label><select id="mathRange"><option value="5">Within 5 · 5 以内</option><option value="10">Within 10 · 10 以内</option><option value="20">Within 20 · 20 以内</option></select><label class="settingcheck"><input type="checkbox" id="changePractice"> Practice subtraction 找零减法练习</label></div></dialog>
+<dialog id="admin"><div class="row"><h2 class="grow" id="settingsTitle">Settings 设置</h2><button id="adminClose">Close 关闭</button></div><div id="settingsHome"><h3>Voice Language 语音语言</h3><select id="voiceLanguage" hidden aria-label="Voice Language 语音语言"><option value="en">English</option><option value="zh">Chinese</option></select><div class="language-options" role="group" aria-label="Voice Language 语音语言"><button type="button" id="langEn" aria-pressed="false">English<span class="zh">英文</span></button><button type="button" id="langZh" aria-pressed="false">华文<span class="zh">Chinese</span></button></div><button id="voicePreview" type="button" class="voice-test">🔊 Test Voice 试听语音</button><hr><button id="adminMore" type="button" class="admin-more">⚙ Admin 管理设置 →</button></div>
+<div id="pinPanel" class="pin-panel" hidden>
+  <button id="pinBack" type="button">← Back 返回</button>
+  <svg class="pin-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false" stroke="#176447" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 28V19a11 11 0 0 1 22 0v9" fill="none"/>
+    <rect x="13" y="26" width="38" height="30" rx="7" fill="#c8dfcf"/>
+    <path d="M32 39v7" fill="none"/><circle cx="32" cy="38" r="2" fill="#176447"/>
+  </svg>
+  <h3 id="pinTitle" tabindex="-1">Enter Parental PIN / 请输入家长密码</h3>
+  <div id="pinDots" class="pin-dots" role="img" aria-label="0 of 4 digits entered 已输入 0 位，共 4 位"><span></span><span></span><span></span><span></span></div>
+  <div id="pinKeys" class="member-keypad"></div>
+  <p id="pinMessage" class="pin-message" role="status"></p>
+  <button id="pinSubmit" type="button" class="primary paybig" disabled>Unlock 解锁</button>
+</div>
+<div id="adminSettings" hidden><button id="adminBack" type="button" style="margin-bottom:16px">← Settings 返回设置</button><div class="actions"><button id="changePin" type="button">Change Parental PIN 修改家长密码</button></div><p id="pinChanged" class="pin-message success-message" role="status" hidden></p><p>Product &amp; Category Master 商品与类别资料</p><div class="actions"><button class="primary" id="sheetOpen">Open Google Sheets 打开资料表</button><button id="sync">Sync products &amp; categories 同步商品与类别</button></div><p id="syncStatus" role="status"></p><p class="muted">Manage categories in the Categories tab. Match Category ID in Products. 请在类别表管理类别，商品表填写对应类别 ID。</p><button id="categorySheetOpen">Open Categories 打开类别表</button><button id="export">Export local backup 导出本地备份</button><hr><h3>Product Image Display 商品图片显示</h3><label for="imageMode">Display mode 显示模式</label><select id="imageMode"><option value="auto">Photo Preferred 优先显示真实图片</option><option value="emoji">Emoji Only 仅显示 Emoji</option></select><p class="muted">Maintain optional Image paths in Google Sheets. No photo? Show Emoji. 在商品表中填写图片路径，没有图片时显示 Emoji。</p><hr><h3>Math Learning 数学学习</h3><label class="settingcheck"><input type="checkbox" id="cartMath"> Show addition in cart 加购时显示加法</label><label class="settingcheck"><input type="checkbox" id="cartVoice"> Speak addition in cart 加购时播报加法</label><label class="settingcheck"><input type="checkbox" id="cashVisual"> Visual dots 现金数量图示</label><label for="mathRange">Learning range 学习范围</label><select id="mathRange"><option value="5">Within 5 · 5 以内</option><option value="10">Within 10 · 10 以内</option><option value="20">Within 20 · 20 以内</option></select><label class="settingcheck"><input type="checkbox" id="changePractice"> Practice subtraction 找零减法练习</label></div></dialog>
 <script>
 const $=id=>document.getElementById(id),money=c=>'$'+(c/100).toFixed(2),key='jojo-products-v1',versionKey='jojo-mart-v11-migrated';
 const defaultCategories=[{"id": "fruit", "en": "Fruits", "cn": "水果", "emoji": "🍎🍌🍇", "image": "categories/fruits.png", "order": 1, "active": true}, {"id": "vegetable", "en": "Vegetables", "cn": "蔬菜", "emoji": "🥦🥕🌽", "image": "categories/vegetables.png", "order": 2, "active": true}, {"id": "meat", "en": "Meat & Seafood", "cn": "肉类海鲜", "emoji": "🥩🐟🦐", "image": "categories/meat-seafood.png", "order": 3, "active": true}, {"id": "dairy", "en": "Dairy & Eggs", "cn": "奶蛋", "emoji": "🥛🥚🧀", "image": "categories/dairy-eggs.png", "order": 4, "active": true}, {"id": "bakery", "en": "Bakery", "cn": "烘焙", "emoji": "🍞🥐🧁", "image": "categories/bakery.png", "order": 5, "active": true}, {"id": "drink", "en": "Drinks", "cn": "饮料", "emoji": "💧🧃", "image": "categories/drinks.png", "order": 6, "active": true}, {"id": "snack", "en": "Snacks", "cn": "零食", "emoji": "🍪🍫🍦", "image": "categories/snacks.png", "order": 7, "active": true}, {"id": "cooked", "en": "Cooked Food", "cn": "熟食", "emoji": "🍔🍟🍢", "image": "categories/cooked-food.png", "order": 8, "active": true}, {"id": "other", "en": "Others", "cn": "其他", "emoji": "🍚🧻🧼", "image": "categories/others.png", "order": 9, "active": true}];let categories=defaultCategories;const categoryById=(id)=>categories.find(c=>c.id===id);const legacyCategory=id=>id==='veg'?'vegetable':id;
@@ -56,8 +78,8 @@ function openPay(){if(!cart.size||paid)return;if(categoryReturnTimer!==null)show
 function showBag(queue=false){if(paid||!cart.size)return;$('memberPage').hidden=true;$('payment').hidden=true;$('bagPage').hidden=false;bagFee=0;mode='';window.scrollTo(0,0);say('Do you need a plastic bag?','需要塑料袋吗？',1,queue)}
 function editMemberNumber(key){if($('memberPage').hidden||$('memberEntry').hidden)return;if(key==='clear')memberNumber='';else if(key==='delete')memberNumber=memberNumber.slice(0,-1);else if(memberNumber.length<20){memberNumber+=key;say(key,key,1,true)}$('memberHint').hidden=true;$('memberNumber').textContent=memberNumber}
 for(const key of ['1','2','3','4','5','6','7','8','9','clear','0','delete']){$('memberKeys').append(btn(key==='clear'?'Clear 清除':key==='delete'?'⌫ 删除':key,()=>editMemberNumber(key),key==='clear'||key==='delete'?'key-action':''))}
-$('memberYes').onclick=()=>{if($('memberPage').hidden||$('memberQuestion').hidden)return;$('memberQuestion').hidden=true;$('memberEntry').hidden=false;$('memberBack').textContent='← Back 返回会员选择';window.scrollTo(0,0);say('Yes, I am. Please enter the member’s phone number.','是，我是会员。请输入会员手机号码。',1,true)};
-$('memberNo').onclick=()=>{if($('memberPage').hidden||$('memberQuestion').hidden)return;clearMember();say("No, I'm not.",'不是会员',1,true);showBag(true)};
+$('memberYes').onclick=()=>{if($('memberPage').hidden||$('memberQuestion').hidden)return;$('memberQuestion').hidden=true;$('memberEntry').hidden=false;$('memberBack').textContent='← Back 返回会员选择';window.scrollTo(0,0);say('Yes','是',1,true);say('Enter phone number.','请输入手机号码。',1,true)};
+$('memberNo').onclick=()=>{if($('memberPage').hidden||$('memberQuestion').hidden)return;clearMember();say('No','不是',1,true);showBag(true)};
 $('memberEnter').onclick=()=>{if($('memberPage').hidden||$('memberEntry').hidden)return;if(!memberNumber){$('memberHint').hidden=false;$('memberHint').textContent='Enter at least one digit. 请输入至少一位数字。';say('Enter at least one digit.','请输入至少一位数字。');return}$('memberHint').hidden=true;memberAdded=true;memberNumber='';$('memberNumber').textContent='';$('memberEntry').hidden=true;$('memberSuccess').hidden=false;$('memberBack').hidden=true;beep(true);say('Membership added!','会员已添加！',1,true);memberTimer=setTimeout(()=>{memberTimer=null;if(!$('memberPage').hidden&&memberAdded)showBag(true)},1800)};
 $('memberBack').onclick=()=>{if(!$('memberEntry').hidden){clearMember();say('Are you a member?','您是会员吗？');return}back()};
 document.addEventListener('keydown',e=>{if($('memberPage').hidden||$('memberEntry').hidden||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key)){e.preventDefault();editMemberNumber(e.key)}else if(e.key==='Backspace'){e.preventDefault();editMemberNumber('delete')}else if(e.key==='Enter'){e.preventDefault();$('memberEnter').click()}});
@@ -85,5 +107,148 @@ async function fetchCSV(url){let u=new URL(url);u.searchParams.set('_',Date.now(
 async function sync(){if(syncing||!cfg.csv)return;if(cart.size||$('shop').hidden){status('Finish current sale before syncing 请先完成当前交易');return}syncing=true;status('Syncing products & categories… 同步中');try{let [ct,pt]=await Promise.all([fetchCSV(categoryCSV),fetchCSV(cfg.csv)]);let nextCategories=parseCategories(ct),next=parseProducts(pt,nextCategories);if(cart.size||$('shop').hidden){status('Finish current sale before syncing 请先完成当前交易');return}categories=nextCategories;products=next;try{localStorage.setItem(catalogCacheKey,JSON.stringify({url:cfg.csv,products:next,categories:nextCategories}))}catch{}showCategory(category);status('Synced 已同步 · '+next.length+' products · '+categories.filter(c=>c.active).length+' categories · '+new Date().toLocaleTimeString())}catch(e){status('Sync failed 同步失败 · using saved catalog · '+e.message)}finally{syncing=false}}
 function parseProducts(text,categoryList=categories){let [h,...data]=parseCSV(text.replace(/^\uFEFF/,''));let expected=['Barcode','English Name','Chinese Name','Category','Price (SGD)','Emoji','Active'];if(!h||expected.some((v,i)=>h[i]?.trim()!==v))throw Error('Incorrect column headers');let imageIndex=h.findIndex(v=>v.trim().toLowerCase()==='image');let seen=new Set(),result=[];const aliases={veg:'vegetable',vegetables:'vegetable',fruits:'fruit',drinks:'drink',snacks:'snack',others:'other','cooked food':'cooked',cooked_food:'cooked','cooked-food':'cooked'};for(let [i,row] of data.entries()){let [code,name,cn,category,price,emoji,active]=row;if(!row.some(v=>v.trim()))continue;code=(code||'').trim();name=(name||'').trim();category=(category||'').trim().toLowerCase();if(!categoryList.some(c=>c.id===category)&&Object.hasOwn(aliases,category))category=aliases[category];let flag=(active||'').trim().toUpperCase(),n=Number(price);let fail=reason=>{throw Error('Row '+(i+2)+' · '+(code||'no barcode')+' · '+reason)};if(!code)fail('Missing barcode');if(seen.has(code))fail('Duplicate barcode');if(!name)fail('Missing English name');if(flag==='TRUE'&&!categoryList.some(c=>c.id===category))fail('Unknown category: '+category);if(!price?.trim()||!Number.isFinite(n)||n<=0||n>999||Math.abs(n*100-Math.round(n*100))>0.00001)fail('Invalid price: '+price);if(!['TRUE','FALSE'].includes(flag))fail('Active must be TRUE or FALSE');seen.add(code);if(flag==='TRUE'&&categoryList.some(c=>c.id===category&&c.active))result.push({code,name,cn:cn||'',category,price:Math.round(n*100),emoji:emoji||'📦',image:imageIndex<0?'':photoPath(row[imageIndex])})}return result}
 
-function updateLanguageButtons(){for(let [id,lang] of [['langEn','en'],['langZh','zh']])$(id).setAttribute('aria-pressed',String(settings.voiceLanguage===lang))}function chooseVoice(lang){let e=$('voiceLanguage');e.value=lang;e.onchange();updateLanguageButtons();say('English','中文')}function settingsPage(admin=false){$('settingsHome').hidden=admin;$('adminSettings').hidden=!admin;$('settingsTitle').textContent=admin?'Admin 管理设置':'Settings 设置';$('admin').scrollTop=0;updateLanguageButtons()}$('langEn').onclick=()=>chooseVoice('en');$('langZh').onclick=()=>chooseVoice('zh');$('adminMore').onclick=()=>settingsPage(true);$('adminBack').onclick=()=>settingsPage();$('adminOpen').onclick=()=>{settingsPage();$('admin').showModal()};$('adminClose').onclick=()=> $('admin').close();updateLanguageButtons();$('sheetOpen').onclick=()=>window.open(cfg.sheet,'_blank','noopener');$('categorySheetOpen').onclick=()=>window.open(cfg.sheet.replace(/gid=533524573/g,'gid=180007'),'_blank','noopener');$('sync').onclick=sync;$('export').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify({products,categories},null,2)],{type:'application/json'})),a=el('a');a.href=u;a.download='jojo-mart-catalog.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};showCategory();renderCart();if(cfg.csv)sync();else status('Local products 本地商品 · connect Google Sheets');document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg.csv)sync()});
+function updateLanguageButtons(){for(let [id,lang] of [['langEn','en'],['langZh','zh']])$(id).setAttribute('aria-pressed',String(settings.voiceLanguage===lang))}function chooseVoice(lang){let e=$('voiceLanguage');e.value=lang;e.onchange();updateLanguageButtons();say('English','中文')}const pinKey='jojo-parental-pin-v1';
+const pinSteps={
+  setup:['Set Parental PIN / 设置家长密码','Continue 继续'],
+  setupConfirm:['Confirm Parental PIN / 确认家长密码','Save 保存'],
+  verify:['Enter Parental PIN / 请输入家长密码','Unlock 解锁'],
+  current:['Enter Current PIN / 输入当前密码','Continue 继续'],
+  change:['Enter New PIN / 输入新密码','Continue 继续'],
+  changeConfirm:['Confirm New PIN / 确认新密码','Save 保存']
+};
+const pinUnavailable='PIN storage or secure browsing is unavailable. / 无法使用密码存储或安全浏览。';
+const incorrectPin='Incorrect PIN. Try again. / 密码错误，请重试。';
+let pinFlow=null,adminUnlocked=false;
+
+function settingsPage(page='home'){
+  const showAdmin=page==='admin'&&adminUnlocked;
+  $('settingsHome').hidden=page==='pin'||showAdmin;
+  $('pinPanel').hidden=page!=='pin';
+  $('adminSettings').hidden=!showAdmin;
+  $('settingsTitle').textContent=showAdmin?'Admin 管理设置':'Settings 设置';
+  $('admin').scrollTop=0;
+  updateLanguageButtons();
+}
+function lockAdmin(){
+  pinFlow=null;
+  adminUnlocked=false;
+  $('pinChanged').hidden=true;
+  settingsPage();
+  renderPin();
+}
+function renderPin(message=''){
+  const count=pinFlow?.digits.length??0;
+  [...$('pinDots').children].forEach((dot,i)=>dot.classList.toggle('filled',i<count));
+  $('pinDots').setAttribute('aria-label',count+' of 4 digits entered 已输入 '+count+' 位，共 4 位');
+  $('pinSubmit').disabled=count!==4||pinFlow.busy;
+  $('pinMessage').textContent=message;
+}
+function showPin(step,first=''){
+  pinFlow={step,first,digits:'',busy:false};
+  const [title,action]=pinSteps[step];
+  $('pinTitle').textContent=title;
+  $('pinSubmit').textContent=action;
+  settingsPage('pin');
+  renderPin();
+  $('pinTitle').focus();
+}
+function openAdmin(changed=false){
+  pinFlow=null;
+  adminUnlocked=true;
+  renderPin();
+  settingsPage('admin');
+  $('pinChanged').textContent=changed?'Parental PIN changed. / 家长密码已修改。':'';
+  $('pinChanged').hidden=!changed;
+  $('adminBack').focus();
+}
+function editPin(key){
+  if(!pinFlow||pinFlow.busy)return;
+  if(key==='clear')pinFlow.digits='';
+  else if(key==='delete')pinFlow.digits=pinFlow.digits.slice(0,-1);
+  else if(pinFlow.digits.length<4)pinFlow.digits+=key;
+  renderPin();
+}
+async function hashPin(digits,salt){
+  const input=new TextEncoder().encode(digits);
+  const key=await crypto.subtle.importKey('raw',input,'PBKDF2',false,['deriveBits']);
+  const hash=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:120000},key,256);
+  return Array.from(new Uint8Array(hash),byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+async function submitPin(){
+  const flow=pinFlow;
+  if(!flow||flow.busy||flow.digits.length!==4)return;
+  const {step,digits,first}=flow;
+  if(step==='setup'||step==='change'){showPin(step+'Confirm',digits);return}
+  if((step==='setupConfirm'||step==='changeConfirm')&&digits!==first){
+    showPin(step==='setupConfirm'?'setup':'change');
+    renderPin('PINs do not match. Try again. / 两次密码不一致，请重试。');
+    return;
+  }
+  flow.busy=true;
+  renderPin();
+  try{
+    if(step==='verify'||step==='current'){
+      const record=JSON.parse(localStorage.getItem(pinKey));
+      if(!Array.isArray(record?.salt)||record.salt.length!==16||!/^[a-f0-9]{64}$/.test(record.hash))throw Error('Invalid PIN record');
+      const actual=await hashPin(digits,Uint8Array.from(record.salt));
+      if(pinFlow!==flow||!$('admin').open)return;
+      if(actual!==record.hash){
+        flow.digits='';
+        flow.busy=false;
+        renderPin(incorrectPin);
+        return;
+      }
+      if(step==='current')showPin('change');
+      else openAdmin();
+    }else{
+      const salt=crypto.getRandomValues(new Uint8Array(16));
+      const hash=await hashPin(digits,salt);
+      if(pinFlow!==flow||!$('admin').open)return;
+      localStorage.setItem(pinKey,JSON.stringify({salt:[...salt],hash}));
+      openAdmin(step==='changeConfirm');
+    }
+  }catch{
+    if(pinFlow!==flow)return;
+    flow.digits='';
+    flow.busy=false;
+    renderPin(pinUnavailable);
+  }
+}
+for(const key of ['1','2','3','4','5','6','7','8','9','clear','0','delete']){
+  $('pinKeys').append(btn(key==='clear'?'Clear 清除':key==='delete'?'⌫ Delete 删除':key,()=>editPin(key),
+    key==='clear'||key==='delete'?'key-action':''));
+}
+$('admin').addEventListener('keydown',event=>{
+  if(!pinFlow||event.ctrlKey||event.metaKey||event.altKey)return;
+  const key=event.key;
+  if(/^\d$/.test(key)||key==='Backspace'||key==='Delete'||(key==='Enter'&&event.target!==$('pinBack')&&event.target!==$('adminClose'))){
+    event.preventDefault();
+    event.stopPropagation();
+    if(key==='Enter')submitPin();
+    else editPin(key==='Backspace'?'delete':key==='Delete'?'clear':key);
+  }
+});
+$('langEn').onclick=()=>chooseVoice('en');
+$('langZh').onclick=()=>chooseVoice('zh');
+$('adminMore').onclick=()=>{
+  if(!$('admin').open||$('settingsHome').hidden)return;
+  try{
+    showPin(localStorage.getItem(pinKey)===null?'setup':'verify');
+    if(!globalThis.crypto?.subtle)renderPin(pinUnavailable);
+  }catch{
+    showPin('verify');
+    renderPin(pinUnavailable);
+  }
+};
+$('changePin').onclick=()=>{if(adminUnlocked)showPin('current')};
+$('pinSubmit').onclick=submitPin;
+$('pinBack').onclick=()=>{
+  if(adminUnlocked)openAdmin();
+  else {lockAdmin();$('adminMore').focus()}
+};
+$('adminBack').onclick=()=>{lockAdmin();$('adminMore').focus()};
+$('adminOpen').onclick=()=>{lockAdmin();$('admin').showModal()};
+$('adminClose').onclick=()=>$('admin').close();
+$('admin').addEventListener('close',lockAdmin);
+updateLanguageButtons();$('sheetOpen').onclick=()=>window.open(cfg.sheet,'_blank','noopener');$('categorySheetOpen').onclick=()=>window.open(cfg.sheet.replace(/gid=533524573/g,'gid=180007'),'_blank','noopener');$('sync').onclick=sync;$('export').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify({products,categories},null,2)],{type:'application/json'})),a=el('a');a.href=u;a.download='jojo-mart-catalog.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};showCategory();renderCart();if(cfg.csv)sync();else status('Local products 本地商品 · connect Google Sheets');document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg.csv)sync()});
 </script></body></html>

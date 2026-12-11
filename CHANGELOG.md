@@ -1,5 +1,11 @@
 # Changelog
 
+## V1.10.0
+
+- Shorten the bilingual membership answers and queue the phone number prompt separately after Yes.
+- Protect Admin with a changeable four-digit parental PIN. Standard Settings and voice controls remain open.
+- Store a salted PIN verifier in this browser. Admin locks again each time the user leaves it.
+
 ## V1.9.0
 
 - Return to the previous checkout step with Back. Leaving Cash or Card clears unfinished payment input and preserves cart contents, membership, and the bag charge.
