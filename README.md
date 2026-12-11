@@ -2,7 +2,7 @@
 
 JoJo Mart is a bilingual supermarket role-play app for young children, primarily using an iPad in landscape alongside physical supermarket toys. GitHub Pages serves the static app. Published Google Sheets CSVs supply the product and category catalog.
 
-The production baseline is V1.8.2. V1.8.3 is a local release candidate. See [release and rollback](docs/release.md).
+Current release is V1.9.0. See [release and rollback](docs/release.md).
 
 ## Run locally
 

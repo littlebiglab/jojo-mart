@@ -1,6 +1,12 @@
 # Changelog
 
-## V1.8.3 (unreleased)
+## V1.9.0
+
+- Return to the previous checkout step with Back. Leaving Cash or Card clears unfinished payment input and preserves cart contents, membership, and the bag charge.
+- Use neutral options and large inline SVGs for membership, bag, and payment choices, with a matching membership success icon.
+- Keep the membership number display blank when empty, label the voice option 华文 / Chinese, and shorten the bilingual no-bag announcement.
+
+## V1.8.3
 
 - Hide numeric cash shortfalls in learning mode and keep ordinary cash feedback.
 - Use 0.75× for mathematics exercise narration in English and Mandarin.
